@@ -1,0 +1,58 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #222720;
+    background: #f6f5ef;
+    --border: #d9ddd0;
+    --forest: #223d31;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #a74629; outline-offset: 5px; }
+.container { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.skip-link { position: absolute; top: 1rem; left: 1rem; padding: .5rem 1rem; background: white; }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+.site-header { border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding-block: 1rem; }
+.wordmark { font: bold 1.75rem Georgia, serif; color: var(--forest); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+nav a { padding-block: .55rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    margin-block: clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(1.5rem, 6vw, 5rem);
+    border-radius: 1.5rem;
+    background: var(--forest);
+    color: #fdfbf1;
+}
+
+h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: normal; }
+h1 { max-width: 12ch; font-size: clamp(2.7rem, 7vw, 6rem); line-height: 1; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.75rem); }
+.hero-copy p { max-width: 34ch; margin: 1.25rem 0 0; color: #e1e8db; }
+.frame-art {
+    aspect-ratio: 4 / 3;
+    border: .75rem solid #e4d5ad;
+    border-radius: .4rem;
+    background:
+        radial-gradient(circle at 70% 26%, #f6d38a 0 10%, transparent 10.5%),
+        linear-gradient(153deg, transparent 52%, #516754 52% 69%, #314939 69%),
+        linear-gradient(25deg, #9caa7e 35%, #adc0a1 35% 55%, #cbcbc0 55%);
+}
+
+.section { margin-block: 0 3rem; scroll-margin-top: 1rem; }
+.empty-state { margin-top: .75rem; padding: 1.5rem; border: 1px dashed #939c88; border-radius: 1rem; background: #fcfbf7; }
+.empty-state p { margin: 0; }
+
+@media (max-width: 42rem) {
+    .hero { grid-template-columns: 1fr; }
+    .frame-art { max-width: 20rem; width: 100%; }
+}
