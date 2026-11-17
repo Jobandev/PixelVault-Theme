@@ -74,7 +74,7 @@ function consumeNotice(target) {
     }
 }
 
-function card(image, owned, onDelete) {
+function card(image, owned, headingTag, onDelete) {
     const id = encodeURIComponent(image.id);
     const published = image.status === 'published';
     const href = published ? `/images/${id}` : `/my-images/${id}/edit`;
@@ -85,7 +85,7 @@ function card(image, owned, onDelete) {
     previewLink.setAttribute('aria-hidden', 'true');
     previewLink.append(preview);
     const body = element('div', '', 'card-body');
-    const title = element('h3');
+    const title = element(headingTag, '', 'card-title');
     title.append(link(image.title, href));
     body.append(title);
 
@@ -128,7 +128,7 @@ function initGallery(view) {
             const { data, meta } = await request(galleryPath(view, page.dataset.id, nextPage));
             const items = view === 'home' ? data.slice(0, 6) : data;
             if (nextPage === 1) list.replaceChildren();
-            for (const image of items) list.append(card(image, owned, removeImage));
+            for (const image of items) list.append(card(image, owned, view === 'home' ? 'h3' : 'h2', removeImage));
             if (title && items[0]?.author) title.textContent = `Images by ${items[0].author.name}`;
             feedback(status, list.children.length ? '' : status.dataset.empty);
             if (more) {
@@ -325,4 +325,3 @@ if (page) {
         initGallery(view);
     }
 }
-
