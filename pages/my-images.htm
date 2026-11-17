@@ -1,0 +1,12 @@
+title = "My images"
+url = "/my-images"
+layout = "default"
+
+[pixelvaultMember]
+==
+<section class="content-section" data-view="my-images">
+    <div class="section-heading"><h1>My images</h1><a class="button" href="{{ 'publish'|page }}">Upload image</a></div>
+    <p class="notice" data-notice role="status" hidden></p>
+    {% partial 'image-list' empty='You have not uploaded any images yet.' paginated=true %}
+</section>
+

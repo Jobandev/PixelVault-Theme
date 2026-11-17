@@ -1,0 +1,12 @@
+title = "Upload image"
+url = "/my-images/publish"
+layout = "default"
+
+[pixelvaultMember]
+==
+<section class="content-section form-section" data-view="publish">
+    <a class="text-link back-link" href="{{ 'my-images'|page }}">Back to my images</a>
+    <h1>Upload image</h1>
+    {% partial 'image-form' uploading=true %}
+</section>
+

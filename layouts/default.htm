@@ -1,0 +1,31 @@
+description = "PixelVault"
+==
+<!doctype html>
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ this.page.title|e }} | PixelVault</title>
+    <link rel="stylesheet" href="{{ 'assets/css/site.css'|theme }}">
+    <script type="module" src="{{ 'assets/js/app.mjs'|theme }}"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="{{ 'home'|page }}" aria-label="PixelVault home"><span class="brand-mark" aria-hidden="true"></span>PixelVault</a>
+            <nav aria-label="Main navigation">
+                <a href="{{ 'gallery'|page }}"{% if this.page.id == 'gallery' %} aria-current="page"{% endif %}>Explore</a>
+                <a href="{{ 'my-images'|page }}" data-member-nav hidden>My images</a>
+                <a href="{{ 'account/login'|app }}" data-account-link aria-label="PixelVault account sign in">Sign in</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell" id="main">
+        <noscript><p class="notice">Enable JavaScript to browse and manage images.</p></noscript>
+        {% page %}
+    </main>
+    <footer class="site-footer"><div class="shell"><a href="{{ 'home'|page }}">PixelVault</a><a href="{{ 'gallery'|page }}">Explore the gallery</a></div></footer>
+</body>
+</html>
+

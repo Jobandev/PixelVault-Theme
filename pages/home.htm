@@ -1,0 +1,24 @@
+title = "Home"
+url = "/"
+layout = "default"
+==
+<section class="hero">
+    <div class="hero-copy">
+        <p class="kicker">The community gallery</p>
+        <h1>See the world<br>through another lens.</h1>
+        <p>Explore images shared by the PixelVault community, or add a photograph of your own.</p>
+        <div class="actions">
+            <a class="button" href="{{ 'gallery'|page }}">Explore the gallery</a>
+            <a class="text-link" href="{{ 'account/register'|app }}" data-home-action>Join PixelVault</a>
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="viewfinder"></div></div>
+</section>
+<section class="content-section" data-view="home">
+    <div class="section-heading">
+        <h2>Latest images</h2>
+        <a class="text-link" href="{{ 'gallery'|page }}">View gallery</a>
+    </div>
+    {% partial 'image-list' empty='The gallery is ready for its first published image.' %}
+</section>
+

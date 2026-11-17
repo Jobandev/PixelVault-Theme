@@ -1,0 +1,9 @@
+title = "Explore"
+url = "/gallery"
+layout = "default"
+==
+<section class="content-section" data-view="gallery">
+    <div class="section-heading"><h1>Explore images</h1></div>
+    {% partial 'image-list' empty='No images have been published yet.' paginated=true %}
+</section>
+

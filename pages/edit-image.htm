@@ -1,0 +1,12 @@
+title = "Edit image"
+url = "/my-images/:id|^[0-9]+$/edit"
+layout = "default"
+
+[pixelvaultMember]
+==
+<section class="content-section form-section" data-view="edit" data-id="{{ this.param.id|e('html_attr') }}">
+    <a class="text-link back-link" href="{{ 'my-images'|page }}">Back to my images</a>
+    <h1>Edit image</h1>
+    {% partial 'image-form' %}
+</section>
+

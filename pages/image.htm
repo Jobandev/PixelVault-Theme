@@ -1,0 +1,11 @@
+title = "Image details"
+url = "/images/:id|^[0-9]+$"
+layout = "default"
+==
+<section class="content-section" data-view="detail" data-id="{{ this.param.id|e('html_attr') }}">
+    <a class="text-link back-link" href="{{ 'gallery'|page }}">Back to gallery</a>
+    <h1 data-detail-title>Image details</h1>
+    <p class="notice" data-feedback role="status">Loading image...</p>
+    <div data-detail></div>
+</section>
+
