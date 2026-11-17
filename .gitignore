@@ -1,0 +1,9 @@
+/vendor/
+/node_modules/
+/cms/
+.env
+.env.*
+!.env.example
+*.log
+/coverage/
+IT7744_A3_*.zip
