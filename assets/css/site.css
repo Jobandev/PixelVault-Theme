@@ -96,9 +96,9 @@
     .notice { padding: .9rem 1.05rem; margin-block: 1rem; color: var(--muted); background: var(--surface); border-inline-start: 3px solid var(--line); overflow-wrap: anywhere; }
     .notice[data-kind="error"] { color: #802d28; border-color: #a94b45; background: #fdf0ee; }
     .notice[data-kind="success"] { color: #24572b; border-color: #6b925d; background: #edf6e9; }
-    .image-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+    .image-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
     .image-card:focus-within { border-color: var(--accent); }
-    .card-image { width: 100%; aspect-ratio: 4/3; background: #f4f7f2; object-fit: cover; }
+    .card-image { width: 100%; aspect-ratio: 4/3; background: #f4f7f2; object-fit: cover; border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0; }
     .card-body { padding: .95rem; display: grid; gap: .4rem; overflow-wrap: anywhere; }
     .card-title { font: 750 1.4rem/1.2 var(--display); }
     .card-title a { text-decoration: none; }
@@ -121,7 +121,7 @@
     }
     .author-link:hover { background: #e1f1d9; border-color: var(--accent); }
     .photo { display: grid; gap: .9rem; max-width: 60rem; margin: 1.4rem 0 0; }
-    .photo img, .editor-preview img { max-height: 72vh; width: 100%; object-fit: contain; background: #f4f7f2; }
+    .photo img, .editor-preview img { max-height: 72vh; width: 100%; object-fit: contain; background: #f4f7f2; border-radius: 1rem; }
     .description { white-space: pre-wrap; overflow-wrap: anywhere; }
     .editor { margin-block-start: 1.4rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line); background: var(--surface); }
     .field { display: grid; gap: .35rem; align-content: start; }
