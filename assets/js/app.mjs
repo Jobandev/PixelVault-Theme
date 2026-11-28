@@ -1,5 +1,5 @@
 import { request, getMember, feedbackMessage } from './api.mjs';
-import { galleryPath, imageMetadata, photoPath, validateDimensions, validateFile } from './images.mjs';
+import { galleryPath, imageMetadata, photoPath, prepareImage } from './images.mjs';
 import { publishImage } from '/plugins/pixelvault/publishing/assets/js/image-api.mjs';
 
 const page = document.querySelector('[data-view]');
@@ -197,7 +197,8 @@ async function initEditor(editing) {
     const visibility = form.elements.namedItem('status');
     const id = encodeURIComponent(page.dataset.id);
     let objectUrl;
-    let dimensionsPending = false;
+    let preparedFile;
+    let preparing = false;
     let busy = false;
     let member;
 
@@ -210,37 +211,35 @@ async function initEditor(editing) {
         objectUrl = undefined;
     }
 
-    function previewFile() {
+    async function previewFile() {
         releasePreview();
-        dimensionsPending = false;
+        preparedFile = undefined;
+        input.setCustomValidity('');
+        preview.hidden = true;
+        image.removeAttribute('src');
         const file = input.files[0];
-        const error = file ? validateFile(file) : '';
-        input.setCustomValidity(error);
-        preview.hidden = Boolean(error || !file);
-        if (error || !file) {
-            image.removeAttribute('src');
-            feedback(status, error, 'error');
-            return;
+        preparing = Boolean(file);
+        feedback(status, file ? 'Preparing image…' : '');
+        if (!file) return;
+        try {
+            const result = await prepareImage(file);
+            if (input.files[0] !== file) return;
+            preparedFile = result;
+            objectUrl = URL.createObjectURL(result);
+            image.src = objectUrl;
+            image.dataset.filter = filter.value;
+            preview.hidden = false;
+            feedback(status, '');
+        } catch (error) {
+            if (input.files[0] !== file) return;
+            input.setCustomValidity(error.message);
+            feedback(status, error.message, 'error');
+        } finally {
+            if (input.files[0] === file) preparing = false;
         }
-
-        feedback(status, '');
-        dimensionsPending = true;
-        objectUrl = URL.createObjectURL(file);
-        image.src = objectUrl;
-        image.dataset.filter = filter.value;
-    }
-
-    function checkPreview(error) {
-        if (!input || !objectUrl) return;
-        dimensionsPending = false;
-        input.setCustomValidity(error);
-        preview.hidden = Boolean(error);
-        if (error) feedback(status, error, 'error');
     }
 
     input?.addEventListener('change', previewFile);
-    image.addEventListener('load', () => checkPreview(validateDimensions(image.naturalWidth, image.naturalHeight)));
-    image.addEventListener('error', () => checkPreview('The selected file could not be previewed.'));
     filter.addEventListener('change', () => { image.dataset.filter = filter.value; });
     visibility.addEventListener('change', updateSubmitLabel);
     window.addEventListener('pagehide', releasePreview, { once: true });
@@ -275,10 +274,7 @@ async function initEditor(editing) {
         const fields = new FormData(form);
         const { data, errors } = imageMetadata(fields);
 
-        if (input) {
-            const fileError = validateFile(input.files[0]);
-            if (fileError || dimensionsPending) errors.image = fileError || 'Wait for the image preview to finish.';
-        }
+        if (input && !preparedFile) errors.image = preparing ? 'Wait for the image preview to finish.' : 'Choose an image file.';
         if (Object.keys(errors).length) {
             feedback(status, Object.values(errors).join(' '), 'error');
             return;
@@ -292,6 +288,7 @@ async function initEditor(editing) {
             if (editing) {
                 await request(`/images/${id}`, { method: 'PATCH', csrf: member.csrf_token, data });
             } else {
+                fields.set('image', preparedFile);
                 for (const [key, value] of Object.entries(data)) fields.set(key, value);
                 await publishImage(fields, member.csrf_token);
             }

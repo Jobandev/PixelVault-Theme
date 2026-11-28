@@ -35,8 +35,10 @@ test('image metadata trims text and validates visibility, title and filter', () 
 test('image validation handles file type, size, and decoded dimensions', () => {
     assert.equal(validateFile(new File(['data'], 'coast.PNG', { type: 'image/png' })), '');
     assert.match(validateFile(new File(['data'], 'coast.png', { type: 'text/plain' })), /matching extension/);
-    assert.match(validateFile({ name: 'large.webp', type: 'image/webp', size: 2 * 1024 * 1024 + 1 }), /2 MiB/);
-    assert.match(validateFile(new File([], 'empty.jpg')), /2 MiB/);
+    const large = { name: 'large.webp', type: 'image/webp', size: 2 * 1024 * 1024 + 1 };
+    assert.match(validateFile(large), /upload limit/);
+    assert.equal(validateFile(large, { allowLarge: true }), '');
+    assert.match(validateFile(new File([], 'empty.jpg')), /empty/);
     assert.match(validateFile(null), /Choose/);
     assert.equal(validateDimensions(4000, 3000), '');
     assert.match(validateDimensions(4096, 4096), /12 megapixels/);

@@ -7,13 +7,14 @@ const imageTypes = Object.freeze({
     webp: 'image/webp',
 });
 
-export function validateFile(file) {
+export function validateFile(file, { allowLarge = false } = {}) {
     if (!file) return 'Choose an image file.';
     const extension = file.name.split('.').pop().toLowerCase();
     if (!Object.hasOwn(imageTypes, extension) || (file.type && file.type !== imageTypes[extension])) {
         return 'Choose a JPEG, PNG or WebP image with a matching extension.';
     }
-    if (file.size < 1 || file.size > 2 * 1024 * 1024) return 'Choose an image between 1 byte and 2 MiB.';
+    if (file.size < 1) return 'Choose an image file that is not empty.';
+    if (!allowLarge && file.size > 2 * 1024 * 1024) return 'The prepared image exceeds the upload limit.';
     return '';
 }
 
@@ -21,6 +22,37 @@ export function validateDimensions(width, height) {
     return width > 0 && height > 0 && width <= 4096 && height <= 4096 && width * height <= 12_000_000
         ? ''
         : 'Images must fit within 4096 pixels per side and 12 megapixels.';
+}
+
+export async function prepareImage(file) {
+    const error = validateFile(file, { allowLarge: true });
+    if (error) throw new Error(error);
+
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => {
+        throw new Error('The selected image could not be opened.');
+    });
+    try {
+        const jpeg = /\.jpe?g$/i.test(file.name);
+        if (!jpeg && !validateFile(file) && !validateDimensions(bitmap.width, bitmap.height)) return file;
+
+        const scale = Math.min(1, 1400 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .82));
+        if (!blob || blob.type !== 'image/jpeg') throw new Error('The selected image could not be resized.');
+
+        const prepared = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: blob.type });
+        const uploadError = validateFile(prepared);
+        if (uploadError) throw new Error(uploadError);
+        return prepared;
+    } finally {
+        bitmap.close();
+    }
 }
 
 export function imageMetadata(values) {
