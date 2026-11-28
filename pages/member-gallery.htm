@@ -3,10 +3,14 @@ url = "/members/:id|^[0-9]+$/images"
 layout = "default"
 ==
 <section class="content-section" data-view="member-gallery" data-id="{{ this.param.id|e('html_attr') }}">
-    <div class="section-heading">
+    <header class="section-heading member-gallery-heading">
+        <nav class="gallery-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ 'home'|page }}">PixelVault</a>
+            <span aria-hidden="true">›</span>
+            <a href="{{ 'gallery'|page }}">Explore</a>
+        </nav>
         <h1 data-gallery-title>Member gallery</h1>
-        <a class="text-link" href="{{ 'gallery'|page }}">All images</a>
-    </div>
+    </header>
     {% partial 'image-list' empty='This member has no published images.' paginated=true %}
 </section>
 

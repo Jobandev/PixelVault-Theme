@@ -41,6 +41,16 @@
     main { min-height: 72vh; }
     .content-section { padding-block: clamp(2.4rem, 7vw, 5.25rem); }
     .section-heading { margin-block-end: 1.65rem; }
+    .member-gallery-heading { display: grid; gap: .65rem; }
+    .member-gallery-heading h1 {
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        line-height: 1.2;
+        letter-spacing: -.025em;
+        overflow-wrap: anywhere;
+    }
+    .gallery-breadcrumb { display: flex; flex-wrap: wrap; gap: .55rem; color: var(--muted); font-size: .875rem; }
+    .gallery-breadcrumb a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .gallery-breadcrumb a:hover { color: var(--accent-dark); background: #e8f5e3; }
     .image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.4rem; }
     .pagination { margin-block-start: 1.5rem; }
     .back-link { display: inline-block; margin-block-end: 1.4rem; }

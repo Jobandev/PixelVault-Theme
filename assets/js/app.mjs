@@ -129,7 +129,7 @@ function initGallery(view) {
             const items = view === 'home' ? data.slice(0, 6) : data;
             if (nextPage === 1) list.replaceChildren();
             for (const image of items) list.append(card(image, owned, view === 'home' ? 'h3' : 'h2', removeImage));
-            if (title && items[0]?.author) title.textContent = `Images by ${items[0].author.name}`;
+            if (title && items[0]?.author) title.textContent = `Images posted by ${items[0].author.name}`;
             feedback(status, list.children.length ? '' : status.dataset.empty);
             if (more) {
                 more.textContent = 'Load more images';
