@@ -52,7 +52,6 @@ function author(image) {
 function applyMember(member) {
     if (!member) return;
 
-    document.querySelector('[data-member-nav]').hidden = false;
     const account = document.querySelector('[data-account-link]');
     account.textContent = 'Profile';
     account.href = '/account/profile';

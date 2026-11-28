@@ -15,9 +15,9 @@ description = "PixelVault"
         <div class="shell header-inner">
             <a class="brand" href="{{ 'home'|page }}" aria-label="PixelVault home"><span class="brand-mark" aria-hidden="true"></span>PixelVault</a>
             <nav aria-label="Main navigation">
-                <a href="{{ 'gallery'|page }}"{% if this.page.id == 'gallery' %} aria-current="page"{% endif %}>Explore</a>
-                <a href="{{ 'my-images'|page }}" data-member-nav hidden>My images</a>
-                <a href="{{ 'account/login'|app }}" data-account-link aria-label="PixelVault account sign in">Sign in</a>
+                <a class="button secondary" href="{{ 'gallery'|page }}"{% if this.page.id == 'gallery' %} aria-current="page"{% endif %}>Explore gallery</a>
+                <a class="button" href="{{ 'my-images'|page }}"{% if this.page.id == 'my-images' %} aria-current="page"{% endif %}>My images</a>
+                <a class="button secondary" href="{{ 'account/login'|app }}" data-account-link aria-label="PixelVault account sign in">Sign in</a>
             </nav>
         </div>
     </header>
@@ -25,14 +25,5 @@ description = "PixelVault"
         <noscript><p class="notice">Enable JavaScript to browse and manage images.</p></noscript>
         {% page %}
     </main>
-    <footer class="site-footer">
-        <div class="shell footer-panel">
-            <a class="brand" href="{{ 'home'|page }}"><span class="brand-mark" aria-hidden="true"></span>PixelVault</a>
-            <nav aria-label="Footer" class="footer-actions">
-                <a class="button secondary" href="{{ 'gallery'|page }}">Explore gallery</a>
-                <a class="button" href="{{ 'my-images'|page }}">My images</a>
-            </nav>
-        </div>
-    </footer>
 </body>
 </html>

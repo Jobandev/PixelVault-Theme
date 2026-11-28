@@ -29,23 +29,17 @@
 
 @layer layout {
     .shell { width: min(76rem, calc(100% - 3rem)); margin-inline: auto; }
-    .site-header { border-block-end: 1px solid var(--line); }
-    .header-inner, .footer-panel, .section-heading, .actions {
+    .site-header { background: var(--accent-dark); padding-block: clamp(.65rem, 2vw, 1.25rem); }
+    .header-inner, .section-heading, .actions {
         display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
-    .header-inner { min-height: 4.6rem; padding-block: .65rem; }
-    .site-header nav { display: flex; align-items: center; gap: clamp(.85rem, 3vw, 1.75rem); flex-wrap: wrap; }
-    .site-header nav a { font-size: .94rem; font-weight: 620; text-decoration: none; }
-    .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--accent); box-shadow: 0 0 0 .25rem #f7dce1; background: #f7dce1; border-radius: .15rem; }
-    .site-footer { background: var(--accent-dark); padding-block: clamp(1rem, 3vw, 2rem); }
-    .footer-panel {
+    .header-inner {
         background: var(--white);
         color: var(--ink);
         border-radius: 1rem;
-        padding: clamp(1rem, 3vw, 1.6rem);
+        padding: clamp(.8rem, 2vw, 1.25rem);
     }
-    .footer-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-    .footer-actions .button { border-radius: .6rem; }
+    .site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
     main { min-height: 72vh; }
     .content-section { padding-block: clamp(2.4rem, 7vw, 5.25rem); }
     .section-heading { margin-block-end: 1.65rem; }
@@ -93,6 +87,8 @@
     .button:disabled { opacity: .65; cursor: wait; }
     .button.secondary { background: transparent; color: var(--accent); }
     .button.secondary:hover { background: #f7dce1; }
+    .site-header .button { border-radius: .6rem; font-size: .94rem; }
+    .site-header .button[aria-current="page"] { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--accent); }
     .text-link { color: var(--accent); font-weight: 650; text-underline-offset: .21em; }
     .notice { padding: .9rem 1.05rem; margin-block: 1rem; color: var(--muted); background: var(--white); border-inline-start: 3px solid var(--line); overflow-wrap: anywhere; }
     .notice[data-kind="error"] { color: #722417; border-color: #aa4733; background: #faede7; }
