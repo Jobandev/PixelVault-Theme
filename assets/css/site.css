@@ -88,6 +88,20 @@
     .card-actions { justify-content: flex-start; margin-top: .4rem; }
     .badge { width: fit-content; padding: .15rem .5rem; border: 1px solid var(--line); border-radius: 1rem; font-size: .8rem; }
     .byline, small { color: var(--muted); }
+    .author-link {
+        display: inline-block;
+        max-width: 100%;
+        padding: .28rem .7rem;
+        border: 1px solid #83a980;
+        border-radius: 1rem;
+        background: #e8f5e3;
+        color: var(--accent-dark);
+        font-size: .875rem;
+        font-weight: 700;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+    .author-link:hover { background: #daebd3; border-color: var(--accent); }
     .photo { display: grid; gap: .9rem; max-width: 60rem; margin: 1.4rem 0 0; }
     .photo img, .editor-preview img { max-height: 72vh; width: 100%; object-fit: contain; background: #e3efdf; }
     .description { white-space: pre-wrap; overflow-wrap: anywhere; }

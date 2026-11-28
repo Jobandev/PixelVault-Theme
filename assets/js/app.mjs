@@ -42,7 +42,7 @@ function photo(image, owned, lazy = false) {
 function author(image) {
     const line = element('p', '', 'byline');
     if (image.author) {
-        line.append('By ', link(image.author.name, `/members/${encodeURIComponent(image.author.id)}/images`, 'text-link'));
+        line.append(link(`By ${image.author.name}`, `/members/${encodeURIComponent(image.author.id)}/images`, 'author-link'));
     } else {
         line.textContent = 'From the PixelVault archive';
     }
