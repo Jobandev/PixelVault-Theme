@@ -25,6 +25,14 @@ description = "PixelVault"
         <noscript><p class="notice">Enable JavaScript to browse and manage images.</p></noscript>
         {% page %}
     </main>
-    <footer class="site-footer"><div class="shell"><a href="{{ 'home'|page }}">PixelVault</a><a href="{{ 'gallery'|page }}">Explore the gallery</a></div></footer>
+    <footer class="site-footer">
+        <div class="shell footer-panel">
+            <a class="brand" href="{{ 'home'|page }}"><span class="brand-mark" aria-hidden="true"></span>PixelVault</a>
+            <nav aria-label="Footer" class="footer-actions">
+                <a class="button secondary" href="{{ 'gallery'|page }}">Explore gallery</a>
+                <a class="button" href="{{ 'my-images'|page }}">My images</a>
+            </nav>
+        </div>
+    </footer>
 </body>
 </html>
