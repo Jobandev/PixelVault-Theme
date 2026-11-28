@@ -1,9 +1,15 @@
+import { shallowRef, watch } from './vendor/vue.mjs';
+import { mountGallery } from './gallery.mjs';
 import { request, getMember, feedbackMessage } from './api.mjs';
-import { galleryPath, imageMetadata, photoPath, prepareImage } from './images.mjs';
+import { imageMetadata, photoPath, prepareImage } from './images.mjs';
 import { publishImage } from '/plugins/pixelvault/publishing/assets/js/image-api.mjs';
 
 const page = document.querySelector('[data-view]');
-const memberRequest = getMember();
+const memberState = shallowRef(null);
+const memberRequest = getMember().then(member => {
+    memberState.value = member;
+    return member;
+});
 const notices = {
     published: 'Your image was published.',
     draft: 'Your image was saved as a draft.',
@@ -29,11 +35,10 @@ function link(text, href, className) {
     return anchor;
 }
 
-function photo(image, owned, lazy = false) {
-    const node = element('img', '', lazy ? 'card-image' : '');
+function photo(image, owned) {
+    const node = element('img', '');
     node.alt = image.title;
     node.dataset.filter = image.filter;
-    if (lazy) node.loading = 'lazy';
     const src = photoPath(image, owned);
     if (src) node.src = src;
     return node;
@@ -71,101 +76,6 @@ function consumeNotice(target) {
         url.searchParams.delete('notice');
         history.replaceState(null, '', url);
     }
-}
-
-function card(image, owned, headingTag, onDelete) {
-    const id = encodeURIComponent(image.id);
-    const published = image.status === 'published';
-    const href = published ? `/images/${id}` : `/my-images/${id}/edit`;
-    const tile = element('article', '', 'image-card');
-    const preview = photo(image, owned, true);
-    const previewLink = link('', href);
-    previewLink.tabIndex = -1;
-    previewLink.setAttribute('aria-hidden', 'true');
-    previewLink.append(preview);
-    const body = element('div', '', 'card-body');
-    const title = element(headingTag, '', 'card-title');
-    title.append(link(image.title, href));
-    body.append(title);
-
-    if (owned) {
-        const actions = element('div', '', 'actions card-actions');
-        const remove = element('button', 'Delete', 'button secondary');
-        remove.type = 'button';
-        remove.setAttribute('aria-label', `Delete ${image.title}`);
-        remove.addEventListener('click', () => onDelete(image, remove));
-        actions.append(link('Edit', `/my-images/${id}/edit`, 'button secondary'), remove);
-        body.append(element('p', published ? 'Published' : 'Draft', 'badge'), actions);
-    } else {
-        body.append(author(image));
-    }
-
-    tile.append(previewLink, body);
-    return tile;
-}
-
-function initGallery(view) {
-    const owned = view === 'my-images';
-    const list = page.querySelector('[data-images]');
-    const status = page.querySelector('[data-feedback]');
-    const notice = page.querySelector('[data-notice]');
-    const more = page.querySelector('[data-more]');
-    const title = page.querySelector('[data-gallery-title]');
-    let nextPage = 1;
-    let loading = false;
-
-    if (notice) consumeNotice(notice);
-
-    async function load(reset = false) {
-        if (loading) return;
-        loading = true;
-        if (reset) nextPage = 1;
-        if (more) more.disabled = true;
-        list.setAttribute('aria-busy', 'true');
-        feedback(status, 'Loading images...');
-        try {
-            const { data, meta } = await request(galleryPath(view, page.dataset.id, nextPage));
-            const items = view === 'home' ? data.slice(0, 6) : data;
-            if (nextPage === 1) list.replaceChildren();
-            for (const image of items) list.append(card(image, owned, view === 'home' ? 'h3' : 'h2', removeImage));
-            if (title && items[0]?.author) title.textContent = `Images posted by ${items[0].author.name}`;
-            feedback(status, list.children.length ? '' : status.dataset.empty);
-            if (more) {
-                more.textContent = 'Load more images';
-                more.hidden = !meta.has_more;
-            }
-            nextPage += 1;
-        } catch (error) {
-            feedback(status, feedbackMessage(error), 'error');
-            if (more) {
-                more.textContent = 'Retry loading images';
-                more.hidden = false;
-            }
-        } finally {
-            loading = false;
-            list.setAttribute('aria-busy', 'false');
-            if (more) more.disabled = false;
-        }
-    }
-
-    async function removeImage(image, button) {
-        if (!window.confirm(`Delete "${image.title}"? This permanently removes the image.`)) return;
-        button.disabled = true;
-        try {
-            const member = await memberRequest;
-            if (!member) throw new Error('Sign in again to delete this image.');
-            await request(`/images/${encodeURIComponent(image.id)}`, { method: 'DELETE', csrf: member.csrf_token });
-            feedback(notice, 'Image deleted.', 'success');
-            await load(true);
-        } catch (error) {
-            feedback(notice, feedbackMessage(error), 'error');
-        } finally {
-            button.disabled = false;
-        }
-    }
-
-    more?.addEventListener('click', () => load());
-    return load();
 }
 
 async function initDetail() {
@@ -216,7 +126,6 @@ async function initEditor(editing) {
         preparedFile = undefined;
         input.setCustomValidity('');
         preview.hidden = true;
-        image.removeAttribute('src');
         const file = input.files[0];
         preparing = Boolean(file);
         feedback(status, file ? 'Preparing image…' : '');
@@ -303,7 +212,8 @@ async function initEditor(editing) {
     });
 }
 
-memberRequest.then(applyMember).catch(() => {
+watch(memberState, applyMember);
+memberRequest.catch(() => {
     // Public navigation and galleries remain available if the session lookup fails.
 });
 
@@ -318,6 +228,8 @@ if (page) {
     } else if (view === 'publish' || view === 'edit') {
         initEditor(view === 'edit');
     } else {
-        initGallery(view);
+        const notice = page.querySelector('[data-notice]');
+        if (notice) consumeNotice(notice);
+        mountGallery(page, memberRequest, (message, kind) => feedback(notice, message, kind));
     }
 }

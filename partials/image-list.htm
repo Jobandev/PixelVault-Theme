@@ -1,6 +1,4 @@
-<p class="notice" data-feedback data-empty="{{ empty|e('html_attr') }}" role="status">Loading images...</p>
-<div class="image-grid" data-images></div>
-{% if paginated %}
-<div class="pagination" aria-label="Gallery pagination"><button type="button" class="button secondary" data-more hidden>Load more images</button></div>
-{% endif %}
+<div data-gallery-app data-empty="{{ empty|e('html_attr') }}"{% if paginated %} data-paginated{% endif %}>
+    <p class="notice" role="status">Loading images...</p>
+</div>
 
