@@ -132,6 +132,7 @@ async function initEditor(editing) {
         if (!file) return;
         try {
             const result = await prepareImage(file);
+            // An earlier resize may finish after the member has selected another file.
             if (input.files[0] !== file) return;
             preparedFile = result;
             objectUrl = URL.createObjectURL(result);

@@ -32,6 +32,7 @@ export async function prepareImage(file) {
         throw new Error('The selected image could not be opened.');
     });
     try {
+        // Bake JPEG rotation into the pixels so it survives server-side metadata removal.
         const jpeg = /\.jpe?g$/i.test(file.name);
         if (!jpeg && !validateFile(file) && !validateDimensions(bitmap.width, bitmap.height)) return file;
 

@@ -53,6 +53,7 @@ export function mountGallery(page, memberRequest, notify) {
                     nextPage = requestedPage + 1;
                 } catch (error) {
                     state.error = feedbackMessage(error);
+                    // Retry the failed page without skipping results or discarding visible cards.
                     nextPage = requestedPage;
                 } finally {
                     state.loading = false;
