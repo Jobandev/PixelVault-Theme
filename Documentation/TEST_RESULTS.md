@@ -35,3 +35,8 @@ Audited on 2 December 2026 using PHP 8.5.12, PHPUnit 9.6.39, Composer 2.11.1, Ma
 The [Screenshot evidence](Development_and_Screenshot_Evidence.pdf) contains the documented walkthrough.
 
 From the restored October root, run the commands in [the setup guide](Installation_and_User_Guide.pdf). The final browser and backend checks used disposable accounts and files. The original database and media export were preserved. The SQL SHA-256 is `c7c3b7a1fe8523fa76f9475b64f2585b5dccad7843a06aa67261edeeda12ae63` and the media ZIP SHA-256 is `d438ef324fb0f5c1f478459b1d3ae58f93ae9a58f37a08e158b0c298afa4b81e`.
+
+
+## Final submission layout
+
+The final archive is `IT7744_A3_20240943_JobanpreetSingh.zip`. It contains the complete `crm/` application, root `database.sql`, `Database/pixelvault-demo-media.zip`, and the five documents in `Documentation/`. Earlier references to a separate `Code/` payload describe the historical development or test setup, not the final archive. See `Installation_Guide.pdf` for current restoration steps.

@@ -1,4 +1,4 @@
-﻿# PixelVault project plan
+# PixelVault project plan
 
 IT7744 Assessment 3 | Student 20240943 | Due 2 December 2026 at 11:59 pm New Zealand time
 
@@ -173,3 +173,8 @@ database.sql was verified in a fresh MariaDB schema. Extract pixelvault-demo-med
 ## Final delivery status
 
 The earlier milestones above are historical. Final delivery uses Vue 3 and Sass. The final audit records 21 JavaScript tests, 18 PixelVault PHP tests, and browser acceptance in Edge and Chrome. The final SQL and media contain six demo members and 30 images (25 published and five drafts). See TEST_RESULTS.md.
+
+
+## Final submission layout
+
+The final archive is `IT7744_A3_20240943_JobanpreetSingh.zip`. It contains the complete `crm/` application, root `database.sql`, `Database/pixelvault-demo-media.zip`, and the five documents in `Documentation/`. Earlier references to a separate `Code/` payload describe the historical development or test setup, not the final archive. See `Installation_Guide.pdf` for current restoration steps.
