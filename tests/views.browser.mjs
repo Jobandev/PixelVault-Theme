@@ -108,6 +108,10 @@ test('PixelVault renders all theme views and completes the member publishing wor
         await page.locator('#description').fill('A temporary photograph created by the browser test.');
         await page.locator('#filter').selectOption('sepia');
         assert.equal(await page.locator('[data-preview-image]').getAttribute('data-filter'), 'sepia');
+        await page.locator('#status').selectOption('draft');
+        assert.equal(await page.locator('[data-submit]').innerText(), 'Save draft');
+        await page.locator('#status').selectOption('published');
+        assert.equal(await page.locator('[data-submit]').innerText(), 'Publish image');
         const published = page.waitForResponse(response => response.url().endsWith('/api/v1/images')
             && response.request().method() === 'POST');
         await page.locator('[data-submit]').click();
@@ -123,6 +127,7 @@ test('PixelVault renders all theme views and completes the member publishing wor
         await page.locator('[data-image-form]').waitFor();
         await checkLayout();
         assert.equal(await page.locator('#title').inputValue(), title);
+        assert.equal(await page.locator('[data-preview-image]').getAttribute('data-filter'), 'sepia');
         await page.locator('#status').selectOption('draft');
         await page.locator('[data-submit]').click();
         await page.waitForURL('**/my-images?notice=updated');

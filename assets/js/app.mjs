@@ -1,4 +1,4 @@
-import { shallowRef, watch } from './vendor/vue.mjs';
+import { reactive, shallowRef, watch, watchEffect } from './vendor/vue.mjs';
 import { mountGallery } from './gallery.mjs';
 import { request, getMember, feedbackMessage } from './api.mjs';
 import { imageMetadata, photoPath, prepareImage } from './images.mjs';
@@ -105,6 +105,7 @@ async function initEditor(editing) {
     const image = form.querySelector('[data-preview-image]');
     const filter = form.elements.namedItem('filter');
     const visibility = form.elements.namedItem('status');
+    const selections = reactive({ filter: filter.value, visibility: visibility.value });
     const id = encodeURIComponent(page.dataset.id);
     let objectUrl;
     let preparedFile;
@@ -112,9 +113,15 @@ async function initEditor(editing) {
     let busy = false;
     let member;
 
-    function updateSubmitLabel() {
-        if (!editing) button.textContent = visibility.value === 'draft' ? 'Save draft' : 'Publish image';
+    function syncSelections() {
+        selections.filter = filter.value;
+        selections.visibility = visibility.value;
     }
+
+    watchEffect(() => {
+        image.dataset.filter = selections.filter;
+        if (!editing) button.textContent = selections.visibility === 'draft' ? 'Save draft' : 'Publish image';
+    });
 
     function releasePreview() {
         if (objectUrl) URL.revokeObjectURL(objectUrl);
@@ -137,7 +144,6 @@ async function initEditor(editing) {
             preparedFile = result;
             objectUrl = URL.createObjectURL(result);
             image.src = objectUrl;
-            image.dataset.filter = filter.value;
             preview.hidden = false;
             feedback(status, '');
         } catch (error) {
@@ -150,8 +156,8 @@ async function initEditor(editing) {
     }
 
     input?.addEventListener('change', previewFile);
-    filter.addEventListener('change', () => { image.dataset.filter = filter.value; });
-    visibility.addEventListener('change', updateSubmitLabel);
+    filter.addEventListener('change', syncSelections);
+    visibility.addEventListener('change', syncSelections);
     window.addEventListener('pagehide', releasePreview, { once: true });
 
     try {
@@ -167,7 +173,7 @@ async function initEditor(editing) {
                 form.elements.namedItem(field).value = data[field] ?? '';
             }
             image.src = photoPath(data, true);
-            image.dataset.filter = data.filter;
+            syncSelections();
             preview.hidden = false;
         }
 
