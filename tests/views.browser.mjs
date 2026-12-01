@@ -89,6 +89,10 @@ test('PixelVault renders all theme views and completes the member publishing wor
         await page.locator('.account-form button[type=submit]').click();
         await page.waitForURL('**/account/profile');
         await checkLayout();
+        await page.locator('#bio').fill('A profile update from the browser test.');
+        await page.getByRole('button', { name: 'Save profile' }).click();
+        await page.getByText('Your profile was updated.', { exact: true }).waitFor();
+        assert.equal(await page.locator('#bio').inputValue(), 'A profile update from the browser test.');
         await page.getByRole('button', { name: 'Sign out', exact: true }).click();
         await page.waitForURL('**/account/login');
         await page.locator('#email').fill(email);

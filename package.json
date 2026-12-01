@@ -6,11 +6,12 @@
     "build": "npm run build:css && npm run build:vue",
     "build:css": "sass --no-source-map assets/scss/site.scss assets/css/site.css",
     "build:vue": "node scripts/copy-vue.mjs",
-    "test": "node --test tests/frontend.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "test:browser": "node --test tests/views.browser.mjs"
   },
   "devDependencies": {
     "html-validate": "11.23.0",
+    "jsdom": "31.0.1",
     "playwright-core": "1.65.1",
     "sass": "1.108.2",
     "vue": "3.5.46"
