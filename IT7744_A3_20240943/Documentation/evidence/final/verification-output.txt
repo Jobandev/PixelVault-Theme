@@ -1,0 +1,154 @@
+=== PixelVault PHPUnit ===
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+..................                                                18 / 18 (100%)
+
+Time: 00:06.572, Memory: 54.00 MB
+
+OK (18 tests, 213 assertions)
+
+=== October CMS core PHPUnit ===
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+.............................................................   61 / 1201 (  5%)
+.............................................................  122 / 1201 ( 10%)
+.............................................................  183 / 1201 ( 15%)
+.............................................................  244 / 1201 ( 20%)
+.............................................................  305 / 1201 ( 25%)
+.............................................................  366 / 1201 ( 30%)
+.............................................................  427 / 1201 ( 35%)
+.............................................................  488 / 1201 ( 40%)
+.............................................................  549 / 1201 ( 45%)
+.............................SSSS............................  610 / 1201 ( 50%)
+.............................................................  671 / 1201 ( 55%)
+.............................................................  732 / 1201 ( 60%)
+.............................................................  793 / 1201 ( 66%)
+.............................................................  854 / 1201 ( 71%)
+.............................................................  915 / 1201 ( 76%)
+.............................................................  976 / 1201 ( 81%)
+............................................................. 1037 / 1201 ( 86%)
+............................................................. 1098 / 1201 ( 91%)
+.S.......SS.S................................................ 1159 / 1201 ( 96%)
+..........................................                    1201 / 1201 (100%)
+
+Time: 07:18.874, Memory: 166.00 MB
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 1201, Assertions: 3983, Skipped: 8.
+
+=== Node unit tests ===
+✔ publishing sends multipart XHR with a session-issued bearer token and CSRF token (75.0696ms)
+✔ token errors are surfaced and prevent an upload (3.0623ms)
+✔ gallery paths distinguish latest, member, and personal listings (2.4026ms)
+✔ public and personal image URLs use the matching visibility endpoint (0.4968ms)
+✔ image metadata trims text and validates visibility, title and filter (2.1199ms)
+✔ image validation handles file type, size, and decoded dimensions (7.6896ms)
+✔ request reads list and detail JSON and preserves pagination (60.2222ms)
+✔ updates and deletes use methods, JSON metadata and the session token (2.694ms)
+✔ member state distinguishes a guest from a failed session request (5.3465ms)
+✔ validation, expired sessions and unexpected responses produce useful feedback (4.9746ms)
+✔ home limits latest cards and changes both navigation actions when signed in (371.3648ms)
+✔ latest gallery keeps visible cards and retries the same failed page (71.0928ms)
+✔ photographer gallery replaces its heading and identifies the photographer (33.8757ms)
+✔ personal gallery uses private draft links and removes a record only after successful deletion (82.5917ms)
+✔ image detail escapes the description and links to the published photographer (58.6597ms)
+✔ image detail handles unavailable images without rendering a broken photo (41.0286ms)
+✔ publish checks preview readiness, ignores stale preparation and submits the latest file as a draft (257.6308ms)
+✔ edit populates existing metadata, PATCHes changes and recovers from validation errors (67.2523ms)
+✔ an editor redirects a guest before fetching private data (26.9331ms)
+✔ registration checks the password byte limit and clears mismatch errors when corrected (66.2164ms)
+✔ login toggles password visibility and restores the busy form on returning (43.5682ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8125.4839
+
+=== Edge browser acceptance ===
+
+> pixelvault-theme@1.0.0 test:browser
+> node --test tests/views.browser.mjs
+
+▶ PixelVault renders all theme views and completes the member publishing workflow
+  ✔ home, latest gallery, detail, and photographer gallery (14837.2273ms)
+  ✔ registration, profile, sign-out, and sign-in (5508.6638ms)
+  ✔ publish preview, personal gallery, edit, and deletion (6847.7487ms)
+✔ PixelVault renders all theme views and completes the member publishing workflow (30281.7379ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31455.7206
+
+=== Chrome browser acceptance ===
+▶ PixelVault renders all theme views and completes the member publishing workflow
+  ✔ home, latest gallery, detail, and photographer gallery (9363.4573ms)
+  ✔ registration, profile, sign-out, and sign-in (3610.7053ms)
+  ✔ publish preview, personal gallery, edit, and deletion (4443.5565ms)
+✔ PixelVault renders all theme views and completes the member publishing workflow (19191.9393ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20284.5341
+
+=== Edge administrator workflow ===
+Edge 158.0.4370.45: restored admin login, guest and limited-role rejection, member-only access, member create/read/edit/delete, password validation and public sign-in after blank update and password replacement, duplicate email rejection, and owned-image deletion refusal passed.
+
+=== MariaDB read-only verification ===
++----------------+
+| october_tables |
++----------------+
+|             70 |
++----------------+
++-----------+--------+
+| status    | images |
++-----------+--------+
+| draft     |      5 |
+| published |     25 |
++-----------+--------+
++--------------+
+| demo_members |
++--------------+
+|            6 |
++--------------+
++-------------------+
+| image_attachments |
++-------------------+
+|                30 |
++-------------------+
++-----------------------------+-------------------------------+-------------+
+| constraint_name             | referenced_table_name         | delete_rule |
++-----------------------------+-------------------------------+-------------+
+| pixelvault_images_member_fk | pixelvault_publishing_members | RESTRICT    |
+| pixelvault_images_owner_fk  | backend_users                 | SET NULL    |
++-----------------------------+-------------------------------+-------------+
+
+=== Demo media verification ===
+30 attachments decoded. All 10 credited titles matched their original photos.
+
+=== Authenticated GitHub history ===
+Jobandev/PixelVault-Plugin  |  feat/backend-member-crud
+Verified branch tip: 4f5045011390690e91c9edf50fd914b72840d741
+  4f5045011390  Add permission-controlled public member administration
+  768003c27226  feat: add account upload navigation and require twelve characters
+  3e13fe0d7b12  fix: restore the light account background
+  7db51ed73514  feat: match account background to the gallery
+  65fae0ad5731  feat: match account navigation to gallery capsule
+
+Jobandev/PixelVault-Theme  |  fix/vue-image-form-input
+Verified branch tip: bee83c13487c4ae6df7f0cb4c0a8312d84a6dc5b
+  bee83c13487c  Test PixelVault view behavior in isolation
+  f180c8697964  Process image form selections with Vue
+  a1d6aa58135c  docs: explain upload and gallery edge cases
+  e269a0120b99  feat: render galleries with Vue and verify theme views
+  111632a7f0ab  feat: prepare large photos before uploading

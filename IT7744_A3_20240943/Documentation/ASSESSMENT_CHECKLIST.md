@@ -12,12 +12,12 @@ The original **Assessment 3: CMS Web Application Evaluation** brief was read fro
 | 4. JavaScript framework and REST API | 15 | Vue handles the latest, personal and photographer galleries, reactive account state and image form selections. The original wording lists gallery JSON requests and XHR publishing. Dedicated JSON routes for account forms or administrator CRUD are outside the explicit requirements. |
 | 5. Validation and sanitization | 10 | PHPUnit covered ownership, upload checks, account validation and API security. Browser checks covered short passwords, duplicate email and protected backend access. The application checks writes on the server. |
 | 6. Coding standards | 25 | Plugin PHP lint, JavaScript syntax checks, rendered HTML checks and a byte-identical Sass rebuild. See the technical documentation for the source organization and decisions. |
-| 7. Version control | 5 | Separate local plugin and theme repositories. The private GitHub remotes were verified. See the branch inventory for local-only work and published commit hashes. |
-| 8. JavaScript testing | 10 | All 10 Node unit tests passed. The acceptance suite exercised the seven theme views plus account screens. The top band requests JavaScript unit coverage of each view. View-level coverage here is primarily browser acceptance, so full unit coverage of each view remains unverified. The original rubric names no specific runner. |
+| 7. Version control | 5 | Separate plugin and theme histories with verified private GitHub remotes. Both approved assessment branches were pushed and their remote SHA matched the packaged checkout. See the branch inventory below. |
+| 8. JavaScript testing | 10 | All 21 Node tests passed. Isolated tests cover behaviors on all seven theme views and the registration and login scripts. Browser acceptance additionally verifies the server-rendered profile, and PHPUnit verifies profile access and validation. See the view matrix in [TEST_RESULTS.md](TEST_RESULTS.md). |
 
 The ZIP contains the plugin and theme source, both Git histories, the SQL export at its root, the matching media, setup instructions, annotated evidence, and photo credits. The separate assessment portal declaration and upload remain the student's submission steps.
 
-See [TEST_RESULTS.md](TEST_RESULTS.md) for the audit results and [PIXELVAULT_TECHNICAL.md](PIXELVAULT_TECHNICAL.md) for architecture, security and API details.
+See [TEST_RESULTS.md](TEST_RESULTS.md) for the audit results, [FINAL_EVIDENCE.md](FINAL_EVIDENCE.md) for screenshots and [PIXELVAULT_TECHNICAL.md](PIXELVAULT_TECHNICAL.md) for architecture, security and API details.
 
 ## Source reconciliation
 
@@ -31,7 +31,7 @@ Checked-out branch `feat/backend-member-crud` at `4f5045011390690e91c9edf50fd914
 | Local branch | Commit | GitHub tip | Included |
 | --- | --- | --- | --- |
 | feat/account-navbar | 23efd8cd3e0d6250f3e69524899a923ae3051246 | Local only | Yes |
-| feat/backend-member-crud | 4f5045011390690e91c9edf50fd914b72840d741 | Local only | Yes |
+| feat/backend-member-crud | 4f5045011390690e91c9edf50fd914b72840d741 | Matches | Yes |
 | feat/capsule-account-navbar | 65fae0ad5731e59a2b724424abbcd91464811cdf | Local only | Yes |
 | feat/charcoal-account-background | 7db51ed73514def812cc5ed0f2bf5815653f8922 | Local only | Yes |
 | feat/demo-database-seeder | 3efcc4443a974e688b18fe36dc06eea7f0e9e85b | Local only | Yes |
@@ -48,7 +48,7 @@ Checked-out branch `feat/backend-member-crud` at `4f5045011390690e91c9edf50fd914
 
 ### Theme
 
-Checked-out branch `fix/vue-image-form-input` at `f180c869796471f70f566da50cc77a5313676a28`.
+Checked-out branch `fix/vue-image-form-input` at `bee83c13487c4ae6df7f0cb4c0a8312d84a6dc5b`.
 
 | Local branch | Commit | GitHub tip | Included |
 | --- | --- | --- | --- |
@@ -70,5 +70,5 @@ Checked-out branch `fix/vue-image-form-input` at `f180c869796471f70f566da50cc77a
 | feat/vue-gallery-and-sass | e269a0120b999d7fde9e5a3822697972b235f495 | Local only | Yes |
 | fix/keyboard-navigation | c1a02195ca0f4afc04aa3f2470bacfc3ce4168b8 | Matches | Yes |
 | fix/restore-light-background | 38bf46cc5ae7bf88bc290ef6bbf02eed1368fa07 | Local only | Yes |
-| fix/vue-image-form-input | f180c869796471f70f566da50cc77a5313676a28 | Local only | Yes |
+| fix/vue-image-form-input | bee83c13487c4ae6df7f0cb4c0a8312d84a6dc5b | Matches | Yes |
 | main | 852f902274f693143a7f5b30c63a035fc130d5b7 | Matches | Yes |

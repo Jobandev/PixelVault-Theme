@@ -15,7 +15,7 @@ Open [PixelVault](http://127.0.0.1:8000/) or the [CMS admin](http://127.0.0.1:80
 
 ## Restore the assessment ZIP on a clean machine
 
-1. Install PHP, Composer, and MySQL or MariaDB. On Windows you can start the database through XAMPP. The project manifest requires PHP 8.2 or later within the 8.x series. This project was tested with PHP 8.5.12. Enable PDO MySQL and GD for database access and image processing, and PDO SQLite for the isolated PHP tests. Run `composer check-platform-reqs` inside the installed project to check the remaining requirements. Install Node.js to run the JavaScript tests.
+1. Install PHP, Composer, and MySQL or MariaDB. On Windows you can start the database through XAMPP. The project manifest requires PHP 8.2 or later within the 8.x series. This project was tested with PHP 8.5.12. Enable PDO MySQL and GD for database access and image processing, and PDO SQLite for the isolated PHP tests. Run `composer check-platform-reqs` inside the installed project to check the remaining requirements. Use Node.js 26 with npm to reproduce the JavaScript unit and browser tests.
 2. Extract the submission to a folder beside the new installation. Run the following from their parent directory. The second command copies the PixelVault files over the October scaffold. Adjust the extracted submission folder name if needed.
 
    ```powershell
@@ -67,10 +67,12 @@ npm.cmd --prefix themes/pixelvault run build
 
 ```powershell
 php vendor/bin/phpunit plugins/pixelvault/publishing/tests
-node --test themes/pixelvault/tests/frontend.test.mjs plugins/pixelvault/publishing/tests/image-api.test.mjs
+npm.cmd --prefix themes/pixelvault ci
+npm.cmd --prefix themes/pixelvault test
+node --test plugins/pixelvault/publishing/tests/image-api.test.mjs
 ```
 
-To run the automated browser walkthrough, start the app on localhost with the demo dataset and a disposable test database. The suite creates a temporary member and deletes its test upload through the app. The test member remains in the database. Microsoft Edge is the default browser. Set `PIXELVAULT_BROWSER_PATH` to use a different installed Chromium browser.
+The isolated view tests use jsdom and load the real plugin's account and upload scripts from the restored October project. To run the automated browser walkthrough, start the app on localhost with the demo dataset and a disposable test database. The suite creates a temporary member and deletes its test upload through the app. The test member remains in the database. Microsoft Edge is the default browser. Set `PIXELVAULT_BROWSER_PATH` to use a different installed Chromium browser.
 
 ```powershell
 $env:PIXELVAULT_TEST_WRITE = '1'
